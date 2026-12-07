@@ -197,7 +197,8 @@
         }
         
         function formatDate(dateString) {
-            const date = new Date(dateString);
+            // Parse as a local date; a bare "YYYY-MM-DD" is read as UTC and shows a day early in US time zones
+            const date = new Date(dateString + 'T00:00:00');
             const day = String(date.getDate()).padStart(2, '0');
             const month = date.toLocaleDateString('en-US', { month: 'short' });
             const year = String(date.getFullYear()).slice(-2);
